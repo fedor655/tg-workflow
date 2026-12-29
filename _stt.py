@@ -5,7 +5,7 @@
 Использование:
   1) перетащить файл (или несколько) на _расшифровать.bat
   2) или запустить без аргументов — возьмёт самую свежую запись из папки
-     скрипта и подпапки «созвоны»
+     скрипта, подпапки «созвоны» и папки «Видео» пользователя
 
 Результат кладётся в подпапку «расшифровки» рядом со скриптом.
 """
@@ -14,7 +14,8 @@ import os, sys, glob, subprocess, tempfile, time
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(BASE, "расшифровки")
 # где искать свежую запись, если файл не передан явно:
-WATCH_DIRS = [BASE, os.path.join(BASE, "созвоны")]
+WATCH_DIRS = [BASE, os.path.join(BASE, "созвоны"),
+              os.path.join(os.path.expanduser("~"), "Videos")]
 MEDIA = (".mkv", ".mp4", ".m4a", ".mp3", ".wav", ".ogg", ".opus", ".webm", ".mov", ".avi")
 
 
